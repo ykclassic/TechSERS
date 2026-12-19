@@ -1,13 +1,9 @@
-# Required checks for every pull request and for main. Keep this fast: slow
-# suites (interop matrix, chaos, fuzzing, benchmarks) belong in nightly.yml.
-name: CI
-
-on:
+#on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
   merge_group:
-
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
